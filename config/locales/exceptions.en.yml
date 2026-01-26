@@ -1,0 +1,21 @@
+en:
+  common:
+    exceptions:
+      gateway_timeout:
+        title: Gateway Timeout
+        detail: The upstream service did not respond in time
+      service_unavailable:
+        title: Service Unavailable
+        detail: The service is temporarily unavailable
+      bad_gateway:
+        title: Bad Gateway
+        detail: The upstream service returned an invalid response
+      internal_server_error:
+        title: Internal Server Error
+        detail: An unexpected error occurred
+      unprocessable_entity:
+        title: Unprocessable Entity
+        detail: The request contains invalid data
+      bad_request:
+        title: Bad Request
+        detail: The request was malformed
