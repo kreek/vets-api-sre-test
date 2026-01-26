@@ -3,8 +3,8 @@
 module ExternalService
   class Configuration
     SETTINGS = {
-      base_url: ENV.fetch('EXTERNAL_SERVICE_URL', 'https://httpbin.org'),
-      timeout: ENV.fetch('EXTERNAL_SERVICE_TIMEOUT', 30).to_i
+      base_url: ENV.fetch("EXTERNAL_SERVICE_URL", "https://httpbin.org"),
+      timeout: ENV.fetch("EXTERNAL_SERVICE_TIMEOUT", 30).to_i
     }.freeze
 
     def self.base_url

@@ -11,8 +11,8 @@ class VeteranClaimsService
   rescue Faraday::TimeoutError
     raise Common::Exceptions::GatewayTimeout
   rescue Faraday::ConnectionFailed
-    raise Common::Exceptions::ServiceUnavailable.new(detail: 'Claims service connection failed')
+    raise Common::Exceptions::ServiceUnavailable.new(detail: "Claims service connection failed")
   rescue Faraday::ClientError, Faraday::ServerError => e
-    Lighthouse::ServiceException.send_error(e, 'veteran_claims_service', nil, '/claims')
+    Lighthouse::ServiceException.send_error(e, "veteran_claims_service", nil, "/claims")
   end
 end

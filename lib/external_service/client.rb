@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'faraday'
+require "faraday"
 
 module ExternalService
   class Client
@@ -25,7 +25,7 @@ module ExternalService
 
     def submit_claim(icn, data)
       response = @connection.post("/veteran/#{icn}/claims") do |req|
-        req.headers['Content-Type'] = 'application/json'
+        req.headers["Content-Type"] = "application/json"
         req.body = data.to_json
       end
       JSON.parse(response.body)

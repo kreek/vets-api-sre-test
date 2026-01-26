@@ -64,7 +64,7 @@ module Lighthouse
     end
 
     def build_detail
-      @original_body.dig('errors', 0, 'detail') || @original_body['message'] || 'Service error'
+      @original_body.dig("errors", 0, "detail") || @original_body["message"] || "Service error"
     end
   end
 end

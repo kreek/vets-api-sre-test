@@ -14,7 +14,7 @@ module Common
       end
 
       def errors
-        [serializable_error]
+        [ serializable_error ]
       end
 
       def serializable_error

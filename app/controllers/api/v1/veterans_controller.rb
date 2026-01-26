@@ -47,9 +47,9 @@ module Api
       rescue Faraday::TimeoutError
         raise Common::Exceptions::GatewayTimeout
       rescue Faraday::ConnectionFailed
-        raise Common::Exceptions::ServiceUnavailable.new(detail: 'Connection to claims service failed')
+        raise Common::Exceptions::ServiceUnavailable.new(detail: "Connection to claims service failed")
       rescue Faraday::ServerError => e
-        Lighthouse::ServiceException.send_error(e, 'claims', nil, '/claims')
+        Lighthouse::ServiceException.send_error(e, "claims", nil, "/claims")
       end
 
       # BAD: Bare rescue, swallows errors, loses context
@@ -66,7 +66,7 @@ module Api
       rescue Faraday::TimeoutError
         raise Common::Exceptions::GatewayTimeout  # 504
       rescue Faraday::ConnectionFailed
-        raise Common::Exceptions::ServiceUnavailable.new(detail: 'Connection failed')  # 503
+        raise Common::Exceptions::ServiceUnavailable.new(detail: "Connection failed")  # 503
       rescue Faraday::ServerError => e
         raise Common::Exceptions::BadGateway.new(detail: "Upstream error: #{e.response[:status]}")  # 502
       end

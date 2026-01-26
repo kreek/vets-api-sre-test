@@ -19,11 +19,11 @@ module ExceptionHandling
     Rails.logger.error(error.backtrace.first(10).join("\n"))
 
     render json: {
-      errors: [{
-        code: 'internal_server_error',
-        detail: 'An unexpected error occurred',
-        status: '500'
-      }]
+      errors: [ {
+        code: "internal_server_error",
+        detail: "An unexpected error occurred",
+        status: "500"
+      } ]
     }, status: :internal_server_error
   end
 end
